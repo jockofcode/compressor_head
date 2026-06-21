@@ -1,0 +1,8 @@
+require_relative "compressor_head/version"
+require_relative "compressor_head/vlc/frequency_table"
+require_relative "compressor_head/vlc/huffman_tree"
+require_relative "compressor_head/vlc/huffman_coder"
+require_relative "compressor_head/lz/lz77"
+require_relative "compressor_head/lz/lzw"
+require_relative "compressor_head/markov/model"
+require_relative "compressor_head/markov/arithmetic_coder"

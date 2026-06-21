@@ -1,0 +1,26 @@
+# Temporary files and project notes
+tmp/
+
+# Built gem artifacts
+*.gem
+pkg/
+
+# Bundler
+.bundle/
+Gemfile.lock
+
+# RSpec status persistence
+.rspec_status
+
+# Test coverage reports
+coverage/
+
+# macOS
+.DS_Store
+._*
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
