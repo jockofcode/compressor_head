@@ -73,20 +73,21 @@ RSpec.describe "Cross-algorithm comparison" do
     expect(lzw_repeated.codes.length).to   be < lzw_sparse.codes.length
   end
 
-  it "Markov model trained on input predicts its own symbols better than a foreign model" do
+  it "a model with deterministic transitions needs fewer bits than one with uncertain transitions" do
     # ARRANGE
-    trained_model = CompressorHead::Markov::Model.new(order: 1).train(input)
-    foreign_model = CompressorHead::Markov::Model.new(order: 1).train("xyzxyzxyzxyz")
+    # deterministic: "a" always followed by "b" and vice versa — every transition has prob 1.0
+    deterministic = CompressorHead::Markov::Model.new(order: 1).train("ababababab")
+    # uncertain: "a" followed by either "b" or "c" with equal probability
+    uncertain     = CompressorHead::Markov::Model.new(order: 1).train("abacabacabac")
 
-    trained_coder = CompressorHead::Markov::ArithmeticCoder.new(trained_model)
-    foreign_coder = CompressorHead::Markov::ArithmeticCoder.new(foreign_model)
+    det_coder = CompressorHead::Markov::ArithmeticCoder.new(deterministic)
+    unc_coder = CompressorHead::Markov::ArithmeticCoder.new(uncertain)
 
-    # ACT — encode a substring that both models will see
-    sample = input[0, 8]
-    trained_precision = trained_coder.encode(sample).precision
-    foreign_precision = foreign_coder.encode(sample).precision
+    # ACT — encode the same sample with both models
+    det_bits = det_coder.encode("ab").precision
+    unc_bits = unc_coder.encode("ab").precision
 
-    # ASSERT — a model that knows the source needs fewer bits
-    expect(trained_precision).to be < foreign_precision
+    # ASSERT — certain predictions compress the sequence into fewer bits
+    expect(det_bits).to be < unc_bits
   end
 end
