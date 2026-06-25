@@ -199,6 +199,54 @@ RSpec.describe "Demo scripts" do
     end
   end
 
+  describe "arithmetic_coder_demo.rb" do
+    let(:result) { run_demo("arithmetic_coder_demo.rb") }
+
+    it "exits cleanly" do
+      # ARRANGE / ACT / ASSERT
+      expect(result[:exit_status]).to eq(0)
+    end
+
+    it "prints the custom distribution interval trace" do
+      # ARRANGE / ACT
+      output = result[:output]
+
+      # ASSERT
+      expect(output).to include("Custom Distribution")
+      expect(output).to include("low")
+      expect(output).to include("high")
+      expect(output).to include("interval")
+    end
+
+    it "prints the FrequencyTable probabilities section" do
+      # ARRANGE / ACT
+      output = result[:output]
+
+      # ASSERT
+      expect(output).to include("FrequencyTable → ArithmeticCoder")
+      expect(output).to include("Shannon entropy")
+    end
+
+    it "prints the Huffman vs Arithmetic comparison table" do
+      # ARRANGE / ACT
+      output = result[:output]
+
+      # ASSERT
+      expect(output).to include("Huffman vs Arithmetic")
+      expect(output).to include("Entropy floor")
+      expect(output).to include("Arithmetic coding")
+      expect(output).to include("Huffman coding")
+    end
+
+    it "confirms both encode and decode succeed" do
+      # ARRANGE / ACT
+      output = result[:output]
+
+      # ASSERT
+      expect(output.scan("✓").length).to eq(2)
+    end
+  end
+
   describe "compare.rb" do
     let(:result) { run_demo("compare.rb") }
 
